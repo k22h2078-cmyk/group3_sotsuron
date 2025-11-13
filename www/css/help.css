@@ -1,0 +1,160 @@
+/* This is a CSS file */
+body{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.header{
+    background: #0099ff;
+    width: 100%;
+    height: 10vh;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.help {
+    width: 9%;
+    height: auto;
+    margin: 4vh 2.5vh 0.5vh auto;
+}
+
+/*
+.back-btn img {
+    width: 60%;
+    height: auto;
+    margin: 5vw 0 3vw 4vw;
+}
+*/
+
+.back-btn a {  /*戻るボタン*/
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 4vh 0 3vh 2vh;
+    max-width:45vw;
+    color: #727272;
+    transition: 0.3s ease-in-out;
+    font-weight: 600;
+    font-size: 5vw;
+    padding: 5px 0px 5px 5px;
+}
+
+.back-btn a:before, .back-btn a:after {
+  content: "";
+  position: absolute;
+  display: block;
+  top: 50%;
+}
+
+.back-btn a:before {
+  width: 0.5rem;
+  height: 0.5rem;
+  left: 1.2rem;
+  border-top: solid 2px #fff;
+  border-right: solid 2px #fff;
+  z-index: 2;
+  transform: translateY(-50%) rotate(225deg);
+  transition: all 0.3s;
+}
+
+.back-btn a:after {
+  left: 0;
+  background: #0099ff;
+  z-index: 1;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 4rem;
+  transform: translateY(-50%);
+  transition: all 0.5s;
+}
+.back-btn a span {
+  position: relative;
+  transition: all 0.3s;
+  z-index: 3;
+}
+
+.back-btn a:hover span {
+  color: #fff;
+}
+.back-btn a:hover:before {
+  left: 2rem;
+}
+.back-btn a:hover:after {
+  right: 0;
+  width: 80%;
+}
+
+
+
+.help-text {
+    margin: 5vh auto;
+    display: flex;
+    width: 90%;
+    height: 90%;
+    margin-bottom: 10vh;
+}
+
+.footer {
+    position: fixed;        /* 画面下部に固定 */
+    bottom: 0;
+    width: 100%;
+    background-color: #0099ff;
+    padding: 1.5vh 0;       /* 高さ調整 */        
+    z-index: 1000;  /* 前面表示 */
+}
+
+.footer ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 2vw;       /* 文字サイズを画面幅に応じて調整 */
+    position: relative;   /* 擬似要素::beforeをli内で配置するため */
+}
+
+/* 画像と文字を前面に出す */
+.footer li img,
+.footer li h2 {
+    position: relative;
+    z-index: 1;
+}
+
+.footer li img {
+    width: 6vw;             /* 画面幅に応じて調整 */
+    height: auto;
+    margin-bottom: 0.3vh;   /* 文字との間隔 */
+}
+
+.footer li h2 {
+    font-size: 1.2vh;
+    font-weight: bolder;
+    color: #FFFFFF;
+    transition: color 0.3s;
+}
+
+
+/* 選択中の文字色 */
+.footer li.active h2 {
+    color: #0099ff;               
+}
+
+/* スマホ向け微調整（画面幅が小さい場合） */
+@media screen and (max-width: 600px) {
+    .footer li {
+        font-size: 3.5vw;   /* 小さい画面では文字を少し大きめに */
+    }
+    .footer li img {
+        width: 10vw;        /* 小さい画面では画像を大きめに */
+    }
+}
+

@@ -1,0 +1,63 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: gap: content: https://ssl.gstatic.com; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'">
+    <title>マイページ</title>
+    <link rel="stylesheet" href="components/loader.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/mypage.css">
+    <script type="module" src="js/mypage.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a href="./help.html"><img class="help" src="./img/helpmark.png" alt="ハテナマークの画像"></a>
+    </header>
+
+    <div class="position">
+        <ul>
+            <li><h1>まいぺーじ</h1></li>
+        </ul>
+    </div>
+
+    <div class="haikei"></div>
+
+    <div class="profile">
+        <img class="user-icon"
+        src="./img/user.png" alt="ユーザーアイコン画像">
+        <div class="username-container">
+            <p class="username">読み込み中...</p>
+            <p class="change">ユーザーネームを変更する</p>
+
+            <!-- 入力フォーム（初期非表示） -->
+            <div class="username-edit" style="display:none; margin-top:10px;">
+                <input type="text" class="username-input" placeholder="新しいユーザー名">
+                <button class="username-cancel-btn">キャンセル</button>
+                <button class="username-save-btn">保存</button>
+            </div>
+        </div>
+
+        <div class="total-score">
+            累計スコア
+            <span class="score-display">...</span>
+        </div>
+    </div>
+
+    <!-- ランキング表示エリア -->
+    <div class="ranking-section">
+        <h2 class="ranking-title">🏆ランキング TOP3</h2>
+        <div id="rankingList" class="ranking-list">
+            <p class="loading-ranking">ランキングを読み込んでいます...</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <ul>
+            <li><a href="study.html" class="footer-link"><img class="pen" src="./img/tatefuda_brown.png" alt="掲示板のアイコン"><h2>けいじばん</h2></a></li>
+            <li><a href="main.html" class="footer-link"><img class="mura" src="./img/house.png" alt="家のアイコン"><h2>村へ行く</h2></a></li>
+            <li class="active"><a href="mypage.html" class="footer-link"><img class="kishi" src="./img/mypage.png" alt="マイページ(騎士)のアイコン"><h2>まいぺーじ</h2></a></li>
+        </ul>
+    </div>
+</body>
+</html>

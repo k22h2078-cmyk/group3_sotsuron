@@ -1,0 +1,66 @@
+/* This is a CSS file */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.top {
+    position: relative;        /* ボタンを重ねるためにrelativeにする */
+    width: 100%;
+    height: 100%;
+}
+
+.title-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ボタン画像を中央に配置 */
+.start-btn {
+    position: absolute;
+    top: 76%;                  /* 縦中央 */
+    left: 50%;                 /* 横中央 */
+    transform: translate(-50%, -50%); /* 完全に中央に */
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.start-btn img {
+    width: 120%;       /* 画面幅に対してボタンのサイズ調整 */
+    max-width: 200px; /* 大きすぎないように制限 */
+    height: auto;
+    display: block;
+}
+
+.start-btn img:hover { /*押したら小さく*/
+    transform: scale(0.95);
+}
+
+.continue-btn {
+    position: absolute;
+    top: 88%;    /* はじめからボタンの下に配置 */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.continue-btn img {
+    width: 120%;
+    max-width: 200px;
+    height: auto;
+    display: block;
+}
+
+.continue-btn img:hover {
+    transform: scale(0.95);
+}

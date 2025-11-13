@@ -1,0 +1,84 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: gap: content: https://ssl.gstatic.com; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'">
+    <title>Monaca Education ダイレクトプレビュー</title>
+    <script src="components/loader.js"></script>
+    <link rel="stylesheet" href="components/loader.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <!--cssリセット-->
+    <link rel="stylesheet" href="css/study.css">
+    <!--css-->
+    <script src="js/education.js" defer></script>
+    <script src="js/config.js" defer></script>
+
+    <script src="js/news_data.js" defer></script>
+
+</head>
+
+<body>
+    <header class="header">
+        <!--ヘルプボタン-->
+        <a href="./help.html"><img class="help" src="./img/helpmark.png" alt="ハテナマークの画像"></a>
+    </header>
+
+    <div class="position">
+        <!--場面移動-->
+        <ul>
+            <li>
+                <h1>けいじばん</h1>
+            </li>  
+        </ul>
+    </div>
+
+    <div class="haikei">
+    </div>
+
+    <!-- ニュース一覧 -->
+    <div class="content">
+        <div class="date-display" id="dateDisplay"></div>
+
+        <div id="newsList"></div>
+    </div>
+    <!--クイズメニュー-->
+    <div class="quiz">
+        <h2 class="quiz-title">クイズに挑戦</h2>
+        <ul>
+            <li><a href="./quiz.html" class="quiz-btn">ランダム政治クイズ</a></li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <!--下部メニュー-->
+        <ul>
+            <li class="active">
+                <a href="study.html">
+                    <img class="pen" src="./img/tatefuda_brown.png" alt="掲示板のアイコン">
+                    <h2>けいじばん</h2>
+                </a>
+            </li>
+            <li>
+
+                <a href="main.html">
+                    <img class="mura" src="./img/house.png" alt="家のアイコン">
+                    <h2>村へ行く</h2>
+                </a>
+            </li>
+            <li>
+                <a href="mypage.html">
+                    <img class="kishi" src="./img/mypage.png" alt="マイページ(騎士)のアイコン">
+                    <h2><a href="mypage.html">まいぺーじ</a></h2>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="./js/newsPoint.js"></script>
+</body>
+
+</html>

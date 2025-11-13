@@ -1,0 +1,284 @@
+body {
+    background-color: #FFFFFF;
+    padding-bottom: 80px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.header {
+    background: #0099ff;
+    width: 100%;
+    height: 10vh;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.help {
+    position: absolute;
+    width: 9%;
+    top: 4.5vh;
+    right: 2.5vh;
+    height: auto;
+}
+.position {
+    text-align: center;
+    background-color: azure;
+    opacity: 0.85;
+}
+.position ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.position h1 {
+    font-size: 4.5vw;
+    font-weight: bold;
+    padding: 6vw 36vw;
+    color: #727272;
+}
+.left, .right {
+    width: 5vw;
+    height: auto;
+}
+/* 背景 */
+.haikei {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(../img/vote-back.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+/* ▼ バナー */
+.vote-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+.vote-banner.show {
+    display: flex;
+}
+.banner-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+}
+.banner-content p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.banner-buttons {
+    display: flex;
+    justify-content: space-around;
+}
+.banner-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.banner-btn.cancel {
+    background: #ccc;
+    font-weight: 500;
+}
+.banner-btn.confirm {
+    background: #0099ff;
+    color: white;
+    font-weight: 500;
+}
+
+.banner-btn.cancel:hover, .banner-btn.confirm:hover {
+    transform: scale(0.95);
+}
+
+/* 投票完了オーバーレイ */
+.vote-complete-overlay {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: top 0.5s ease-out;
+}
+.vote-complete-overlay.show {
+    top: 0;
+}
+.vote-complete-content {
+    width: 80%;
+    max-width: 500px;
+    animation: bounceIn 0.6s ease-out 0.5s;
+    animation-fill-mode: both;
+}
+.vote-complete-content img {
+    width: 100%;
+    height: auto;
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #000;
+  cursor: pointer;
+}
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+/* 投票ボタン */
+.vote_btn_shizen, .vote_btn_sangyou {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    max-width: 400px;
+    z-index: 10;
+}
+.vote_btn_shizen { top: 24vh; }
+.vote_btn_sangyou { top: 35vh; }
+.vote_btn_shizen img, .vote_btn_sangyou img {
+    width: 100%;
+    display: block;
+    cursor: pointer;
+}
+
+.vote_btn_shizen img:hover, .vote_btn_sangyou img:hover {
+    transform: scale(0.95);
+}
+
+/* 投票箱 */
+.vote {
+    position: absolute;
+    bottom: 30vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 400px;
+    z-index: 5;
+}
+.vote img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+/* セリフエリア */
+.log {
+    position: absolute;
+    bottom: 12vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94vw;
+    height: 30vw;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.30);
+    backdrop-filter: blur(3px);
+}
+
+.text {
+    position: absolute;
+    bottom: 12vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94vw;
+    height: 30vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text p {
+    font-size: 2vh;
+    font-weight: 500;
+    text-align: center;
+    color: white;
+}
+
+.vote_btn_shizen.disabled,
+.vote_btn_sangyou.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* フッター */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #0099ff;
+    padding: 1.5vh 0;
+    z-index: 1000;
+}
+.footer ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.footer li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 2vw;
+    position: relative;
+}
+.footer li img {
+    width: 6vw;
+    margin-bottom: 0.3vh;
+}
+.footer li h2 {
+    font-size: 1.2vh;
+    font-weight: bolder;
+    color: #FFFFFF;
+    transition: color 0.3s;
+}
+.footer li.active::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 170%;
+    height: 120%;
+    background-color: white;
+    border-radius: 50%;
+    z-index: 0;
+}
+.footer li.active h2 {
+    color: #0099ff;
+}
+
+/* ▼ 修正追加：アクティブ時のアイコンとテキストが消えないようにする ▼ */
+.footer li img,
+.footer li h2 {
+    position: relative; /* z-indexを有効にするため */
+    z-index: 1;       /* 白い円(z-index:0)より手前に表示 */
+}
+
+@media screen and (max-width: 600px) {
+    .footer li img { width: 10vw; }
+}

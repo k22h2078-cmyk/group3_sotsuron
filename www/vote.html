@@ -1,0 +1,95 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src * data: gap: content: https://ssl.gstatic.com; style-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'">
+    <title>投票祭画面</title>
+    <script src="components/loader.js"></script>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/vote.css">
+    <script src="js/education.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <!-- vote.js をモジュール形式で1回だけ読み込む -->
+    <script type="module" src="js/vote.js" defer></script>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <a href="./help.html"><img class="help" src="./img/helpmark.png" alt="ハテナマーク"></a>
+    </header>
+    <!-- シーン移動 -->
+    <div class="position">
+        <ul>
+            <li>
+                <a href="./XXX.html" class="left-btn"><img class="left" src="./img/left.png" alt="左矢印"></a>
+            </li>
+            <li>
+                <h1>投票祭</h1>
+            </li>
+            <li>
+                <a href="./XXX.html" class="right-btn"><img class="right" src="./img/right.png" alt="右矢印"></a>
+            </li>
+        </ul>
+    </div>
+    <!-- 背景 -->
+    <div class="haikei"></div>
+    <!-- ▼ ポイント確認バナー ▼ -->
+    <div id="voteBanner" class="vote-banner">
+        <div class="banner-content">
+            <p>ポイントを消費して投票に参加しますか？</p>
+            <div class="banner-buttons">
+                <button id="cancelVote" class="banner-btn cancel">キャンセル</button>
+                <button id="confirmVote" class="banner-btn confirm">OK</button>
+            </div>
+        </div>
+    </div>
+    <!-- 投票完了オーバーレイ -->
+    <div class="vote-complete-overlay" id="voteCompleteOverlay">
+        <div class="vote-complete-content">
+            <img src="./img/vote_complete.png" alt="投票完了！">
+            <button class="close-btn" onclick="closeVoteComplete()">×</button>
+        </div>
+    </div>
+    <!-- 投票ボタン -->
+    <div class="vote_btn_shizen" onclick="openVoteBanner('自然と共に生きる村')">
+        <img src="./img/vote_button_shizen.png" alt="自然と共に生きる村">
+    </div>
+    <div class="vote_btn_sangyou" onclick="openVoteBanner('産業を発展させる村')">
+        <img src="./img/vote_button_sangyou.png" alt="産業を発展させる村">
+    </div>
+    </div>
+    <!-- 投票箱と村人 -->
+    <div class="vote">
+        <img src="./img/vote_user_buncho_kitsune.png" alt="投票箱と村の人々">
+    </div>
+    <!-- セリフテキスト -->
+    <div class="log"></div>
+    <div class="text" id="textArea">
+        <p id="speech"></p>
+        <p id="nextHint" style="display:none; font-size:0.8em; color:#fff; text-align:center; margin-top:100px;"></p>
+    </div>
+    <!-- フッター -->
+    <div class="footer">
+        <ul>
+            <li>
+                <a href="study.html" class="footer-link">
+                    <img class="pen" src="./img/tatefuda_brown.png" alt="掲示板のアイコン">
+                    <h2>けいじばん</h2>
+                </a>
+            </li>
+            <li class="active">
+                <img class="mura" src="./img/house.png" alt="家のアイコン">
+                <h2>村へ行く</h2>
+            </li>
+            <li>
+                <a href="mypage.html" class="footer-link">
+                    <img class="kishi" src="./img/mypage.png" alt="マイページ(騎士)のアイコン">
+                    <h2>まいぺーじ</h2>
+                </a>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

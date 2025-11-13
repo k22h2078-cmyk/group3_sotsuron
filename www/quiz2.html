@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政治基礎知識クイズ</title>
+    <link rel="stylesheet" href="./css/quiz1.css"> 
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script> <!-- 追加 -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- クイズのJS -->
+    <script src="./js/quiz2.js" defer></script> 
+</head>
+
+<body>
+    <div class="quiz-container">
+        <h1>政治基礎知識クイズ</h1>
+        <div class="quiz-box">
+            <div class="question-text">読み込み中…</div>
+            <div id="choices"></div>
+            <p class="explanation"></p>
+            <div class="submit-button"><span class="submit-text">回答する</span></div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,422 @@
+/* This is a CSS file */
+body {
+    background-color: #FFFFFF;
+    padding-bottom: 80px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.header{
+    background: #0099ff;
+    width: 100%;
+    height: 10vh;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1px;
+}
+
+.header a{
+    display: inline-block;
+}
+
+.help { /*アンカータグ挿入後の位置*/
+    position: absolute;
+    width: 9%;
+    top: 4.5vh;
+    right: 2.5vh;
+    height: auto;  
+}
+
+.position{ /**場面移動メニュー**/
+    text-align: center;
+    background-color: azure;
+    opacity: 0.85;  /**透過率**/
+}
+
+.position ul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.position h1{
+    font-size: 4.5vw;
+    font-weight: bold;
+    padding: 6vw 36vw 6vw 36vw;
+    color: #727272;
+}
+
+.right{
+    width: 5vw;
+    height: auto;
+}
+
+.left{
+    width: 5vw;
+    height: auto;
+}
+
+/*.left:hover, .right:hover {
+    transform: scale(1.15);
+}*/
+
+.haikei {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(../img/vote-back.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;  /* クリックイベントを透過 */
+}
+
+.haikei-before {
+    object-fit: cover;  /**画像の縦横比を維持したまま画面を埋める**/
+    position:fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    content:''; 
+    overflow: hidden; /**レイヤーを後ろへ**/
+} 
+
+/* 投票完了オーバーレイ */
+.vote-complete-overlay {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: top 0.5s ease-out;
+}
+
+.vote-complete-overlay.show {
+    top: 0;
+}
+
+.vote-complete-content {
+    width: 80%;
+    max-width: 500px;
+    animation: bounceIn 0.6s ease-out 0.5s;
+    animation-fill-mode: both;
+}
+
+.vote-complete-content img {
+    width: 100%;
+    height: auto;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #000;
+  cursor: pointer;
+}
+
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 🎯 投票ボタンコンテナ（3つのボタンを中央寄せ） */
+.vote-buttons-container {
+    position: absolute;
+    top: 21vh;              /* 上からの位置を調整（少し上げ下げしたいときはここ） */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;             /* ボタン全体の幅を調整（小さめに） */
+    max-width: 350px;       /* 上限サイズ（PCでもデカくなりすぎない） */
+    display: flex;
+    flex-direction: column; /* 縦に3つ並べる */
+    align-items: center;    /* 水平方向に中央寄せ */
+    gap: 2vh;               /* ボタン同士の間隔 */
+    z-index: 10;
+}
+
+/* 🎨 各投票ボタン */
+.vote-btn {
+    width: 100%;
+    max-width: 300px;       /* ボタン自体の最大サイズ */
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center; /* 画像を中央に配置 */
+}
+
+.vote-btn img {
+    width: 100%;            /* ボタン画像をコンテナ幅に合わせる */
+    height: auto;
+    display: block;
+}
+
+.vote-btn:hover {
+    transform: scale(0.95); /* ホバー時に軽く縮む */
+}
+
+    
+
+/* 投票箱と村の人々 */
+.vote {
+    position: absolute;
+    bottom: 30vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 400px;
+    z-index: 5;
+}
+
+.vote img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+.log {
+    position: absolute;
+    bottom: 12vh; /* ← ここを好きな高さに調整（例: 12vh） */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94vw;
+    height: 30vw;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.30);
+    backdrop-filter: blur(3px);
+}
+
+.text {
+    position: absolute;
+    bottom: 12vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94vw;
+    height: 30vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}   
+
+.text p {
+    font-size: 2vh;
+    font-weight: 500;
+    text-align: center;
+    color: white;
+    pointer-events: auto;
+}
+
+.text p {
+    position: absolute;
+    bottom: 4.2vh;
+    font-size: 2vh;
+    font-weight: 500;
+    text-align: center;
+    color: white;
+}
+
+
+.mura {
+    width: 6vh;
+    height: auto;
+}
+
+.pen {
+    width: 6vh;
+    height: auto;
+}
+
+.kishi {
+    width: 6vh;
+    height: auto;
+}
+
+.footer {
+    position: fixed;        /* 画面下部に固定 */
+    bottom: 0;
+    width: 100%;
+    background-color: #0099ff;
+    padding: 1.5vh 0;       /* 高さ調整 */        
+    z-index: 1000;  /* 前面表示 */
+}
+
+.footer ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 2vw;       /* 文字サイズを画面幅に応じて調整 */
+    position: relative;   /* 擬似要素::beforeをli内で配置するため */
+}
+
+/* 画像と文字を前面に出す */
+.footer li img,
+.footer li h2 {
+    position: relative;
+    z-index: 1;
+}
+
+.footer li img {
+    width: 6vw;             /* 画面幅に応じて調整 */
+    height: auto;
+    margin-bottom: 0.3vh;   /* 文字との間隔 */
+}
+
+.footer li h2 {
+    font-size: 1.2vh;
+    font-weight: bolder;
+    color: #FFFFFF;
+    transition: color 0.3s;
+}
+
+/* 選択時の円 */
+.footer li.active::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 170%;            /* 円のサイズ */
+    height:120%;
+    background-color: white;      
+    border-radius: 50%;           
+    z-index: 0;             /* 背景として後ろに表示 */
+}
+
+/* 選択中の文字色 */
+.footer li.active h2 {
+    color: #0099ff;               
+}
+
+/* スマホ向け微調整（画面幅が小さい場合） */
+@media screen and (max-width: 600px) {
+    .footer li {
+        font-size: 3.5vw;   /* 小さい画面では文字を少し大きめに */
+    }
+    .footer li img {
+        width: 10vw;        /* 小さい画面では画像を大きめに */
+    }
+}
+
+/* ▼ バナー（vote3と共通化） */
+.vote-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+.vote-banner.show {
+    display: flex;
+}
+.banner-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+}
+.banner-content p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.banner-buttons {
+    display: flex;
+    justify-content: space-around;
+}
+.banner-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.banner-btn.cancel {
+    background: #ccc;
+    font-weight: 500;
+}
+.banner-btn.confirm {
+    background: #0099ff;
+    color: white;
+    font-weight: 500;
+}
+
+/* vote2.html用の投票ボタン（3つ縦並び） */
+.vote-buttons-container {
+    position: absolute;
+    top: 21vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2vh;
+    z-index: 10;
+}
+
+.vote-btn {
+    width: 100%;
+    max-width: 300px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+}
+
+.vote-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.vote-btn:hover {
+    transform: scale(0.95);
+}
+
+.vote-btn.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
